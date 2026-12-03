@@ -3,3 +3,12 @@
 .learn.lens4{grid-template-columns:1fr 1fr;gap:12px}.learn.lens4 .lcard b{font-size:23px}.learn.lens4 .lcard p{font-size:20px}
 .row.eq2>.col>.card>.plst{margin-top:4px}
 #s-ifrs16 .card p{font-size:21px;line-height:1.45}
+/* lecture 4: the sheet takes most of the slide; the question sits in a narrow, compact column (Shay 3.12: use the real estate) */
+.qx{grid-template-columns:minmax(0,.64fr) minmax(0,1.36fr);gap:12px}
+.qx.wide{grid-template-columns:minmax(0,.56fr) minmax(0,1.44fr)}
+.qx .qr .card.qstem,.qx.wide .qr .card.qstem{font-size:16.5px;line-height:1.38;padding:9px 12px}
+.qx .qr .card.qstem p{margin:0 0 5px;font-size:16.5px;line-height:1.38}
+.qx .qr .band{font-size:16.5px;line-height:1.35;padding:6px 10px;margin:6px 0 0}
+.qx .qr .xfbs .xl-fb,.qx .qr .xfbs .xl-step,.qx .qr .xfbs .xl-tip{font-size:16.5px;line-height:1.38}
+.qx .qr .mc .q{font-size:17px}.qx .qr .mc .o{font-size:16.5px;padding:4px 10px}
+.qx .xw .xl-tools{gap:5px}.qx .xw .xl-tools button{font-size:14.5px;padding:5px 8px}
