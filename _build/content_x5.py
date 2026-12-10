@@ -301,3 +301,36 @@ def PESCALE(marks, zones=((0, 15, '#d7f1ec', K_TEAL, 'נמוך'), (15, 25, '#fff
             g += _t5(tx, ly, lab, 18, col, 800) + _t5(tx, ly + 22, f'{v:.1f}' + ('+' if v > hi else ''), 18, K_INK, 800)
         out.append(_g5(n0 + 1 + i, g, 'an-pop'))
     return _svgw(''.join(out), W, H, 'x5 pescale', 'סולם מכפיל הרווח')
+
+
+# ---------------------------------------------------------------- a compact DuPont tree beside a sheet; every value opens its full explanation (Shay, 10.12.2026)
+def DPV(v, title, paras, n=0):
+    """A value chip. Clicked, it opens a popup with the full verbal explanation. n: the click that reveals it (0: shown from the start)."""
+    if MODE == 'pdf':
+        return f'<b>{TX(v)}</b>'
+    w = (f'<div class="dpw"><button class="morebtn dpv" type="button" title="לחצו להסבר המלא">{TX(v)}</button>'
+         f'<div class="more-c" hidden><div class="more-h">{TX(title)}</div>' + ''.join(f'<p>{TX(x)}</p>' for x in paras) + '</div></div>')
+    return f'<span class="dps-slot">{ST(n, w, cls="dpst")}</span>' if n else w
+
+
+def DPSIDE(v, n, order=('nm', 'at', 'eqr', 'em', 'roa', 'roe', 'ni', 'eq', 'chk')):
+    """ROE at the top, built from the ROA and the equity multiplier; the ROA built from the margin and the turnover.
+    v: key -> (value, popup title, popup paragraphs). n: key -> click (missing: shown from the start); 'chk' also reveals the check row."""
+    if MODE == 'pdf':
+        return ('<div class="band note"><b>פירוק דופונט, ערך אחר ערך.</b>'
+                + ''.join(f'<p><b>{TX(v[k][1])}.</b> ' + ' '.join(TX(x) for x in v[k][2]) + '</p>' for k in order) + '</div>')
+    c = lambda k: DPV(*v[k], n=n.get(k, 0) if k not in ('ni', 'eq', 'chk') else 0)
+    return ('<div class="card dpt">'
+            f'<div class="dpt-n roe"><b>ROE</b><span>תשואה על ההון העצמי</span>{c("roe")}</div>'
+            '<div class="dpt-ar"><i>▲</i><em>ה-ROA כפול מכפיל המינוף נותן את ה-ROE</em><i>▲</i></div>'
+            '<div class="dpt-lv"><div class="dpt-g roa">'
+            f'<div class="dpt-n roa"><b>ROA</b><span>תשואה על הנכסים</span>{c("roa")}</div>'
+            '<div class="dpt-ar"><i>▲</i><em>שיעור הרווח כפול המחזור</em><i>▲</i></div>'
+            f'<div class="dpt-lf"><div class="dpt-n nm"><span>שיעור רווח נקי</span>{c("nm")}<small>הרצאה 4</small></div><div class="dpt-x">×</div>'
+            f'<div class="dpt-n at"><span>מחזור נכסים</span>{c("at")}<small>הרצאה 3</small></div></div></div>'
+            '<div class="dpt-x big">×</div><div class="dpt-g em">'
+            f'<div class="dpt-n em"><span>מכפיל המינוף</span>{c("em")}</div>'
+            '<div class="dpt-ar"><i>▲</i><em>1 חלקי היחס</em></div>'
+            f'<div class="dpt-n eqr"><span>הון עצמי חלקי נכסים</span>{c("eqr")}<small>הרצאה 2</small></div></div></div>'
+            + ST(n['chk'], f'<span>בדיקה ישירה: רווח נקי</span>{c("ni")}<span>חלקי הון</span>{c("eq")}<span>=</span>{c("chk")}', cls='dpt-chk')
+            + '<p class="dpt-hint">🔎 לחצו על כל ערך בעץ, ויפתח הסבר מלא.</p></div>')

@@ -14,3 +14,35 @@ svg.x5.shtl,svg.x5.pay,svg.x5.pescale{max-height:360px}
 .press3 .press{flex:1 1 0;min-width:0}
 .srcs ul{margin:0;padding:0 22px 0 0;columns:2;column-gap:28px;font-size:17px;line-height:1.55}
 .srcs a,.srcl a{color:#27447f;text-decoration:underline}
+/* the DuPont tree beside a sheet (x-dp1): ROE from ROA, every value opens its full explanation */
+.qx.dps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dpt{padding:9px 12px 6px;margin-top:8px}
+.dpt-n{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 10px;border:3px solid;border-radius:14px;padding:5px 8px;text-align:center}
+.dpt-n b{font-size:21px;font-weight:800}
+.dpt-n span{font-size:17px;font-weight:800;color:#1b2d55}
+.dpt-n small{flex-basis:100%;font-size:16.5px;font-weight:700;color:#5d6a86;line-height:1.1}
+.dpt-n.roe{border-color:#6d4df2;background:#ece7fe}.dpt-n.roe b{color:#6d4df2}
+.dpt-n.roa{border-color:#27447f;background:#eef1f8}.dpt-n.roa b{color:#27447f}
+.dpt-n.nm{border-color:#25a65f;background:#e3f6ea}.dpt-n.at{border-color:#0f9d90;background:#d7f1ec}
+.dpt-n.em,.dpt-n.eqr{border-color:#ff6a4d;background:#fde7df}
+.dpt-ar{display:flex;align-items:center;justify-content:center;gap:8px;margin:3px 0;line-height:1.2}
+.dpt-ar i{font-style:normal;font-size:16.5px;color:#27447f}
+.dpt-ar em{font-style:normal;font-size:16.5px;font-weight:700;color:#44506b}
+.dpt-lv{display:flex;align-items:stretch;gap:6px}
+.dpt-g{border-radius:16px;padding:6px;display:flex;flex-direction:column}
+.dpt-g.roa{flex:1.75 1 0;border:2.5px dashed #27447f}
+.dpt-g.em{flex:1 1 0;padding:8.5px 0}
+.dpt-g .dpt-n:last-child,.dpt-lf{flex:1}
+.dpt-lf{display:flex;align-items:stretch;gap:4px}.dpt-lf .dpt-n{flex:1 1 0}
+.dpt-x{align-self:center;font-size:28px;font-weight:800;color:#1b2d55;line-height:1}.dpt-x.big{font-size:34px}
+.dpw,.dpt .dpst,.dps-slot{display:inline-block}
+.dps-slot{position:relative;min-width:72px;min-height:34px;border:2px dashed #aeb7cc;border-radius:999px;vertical-align:middle}
+.dps-slot::before{content:'?';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#8a94ad}
+.dps-slot:has(>.st.show){border-color:transparent}.dps-slot:has(>.st.show)::before{content:none}
+.dps-slot>.dpst{position:relative}
+.morebtn.dpv{margin:0;padding:1px 12px;border-radius:999px;border:2.5px solid currentColor;background:#fff;color:#1b2d55;font-size:20px;font-weight:800;line-height:1.35;cursor:pointer;box-shadow:0 2px 0 rgba(27,45,85,.2)}
+.morebtn.dpv:hover{background:#fff6d1}
+.dpt-n.roe .dpv{color:#6d4df2;font-size:22px}.dpt-n.roa .dpv{color:#27447f}.dpt-n.nm .dpv{color:#1d8a4e}.dpt-n.at .dpv{color:#0b7d72}.dpt-n.em .dpv,.dpt-n.eqr .dpv{color:#d4482c}
+.dpt-chk{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;margin-top:7px;padding:5px 8px;border-radius:12px;background:#f4f1ff;font-size:17px;font-weight:700;color:#1b2d55}
+.dpt-chk .dpv{font-size:18px}
+.dpt-hint{margin:5px 0 0;font-size:16.5px;font-weight:700;color:#5d6a86;text-align:center}
