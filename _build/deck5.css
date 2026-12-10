@@ -1,0 +1,16 @@
+/* lecture 5 on: its charts and layouts */
+svg.x5{width:100%;height:auto;display:block;font-family:Rubik,Heebo,sans-serif;direction:ltr}
+svg.x5.roaarea,svg.x5.ytrap,svg.x5.bridge{max-height:400px}svg.x5.sciss{max-height:490px}
+svg.x5.iso,svg.x5.dptree,svg.x5.pbq{max-height:440px}
+svg.x5.shtl,svg.x5.pay,svg.x5.pescale{max-height:360px}
+.eqline{font-size:27px;font-weight:800;color:var(--navy2);text-align:center;padding:10px 12px;line-height:1.35}
+.lcard em.lec{display:inline-block;font-style:normal;font-size:16.5px;font-weight:700;color:#44506b;background:#eef1f8;border-radius:99px;padding:1px 10px;margin:0 0 4px}
+.learn.lens5{grid-template-columns:repeat(5,1fr);gap:10px}
+.learn.lens5 .lcard{padding:10px 12px}
+.learn.lens5 .lcard b{font-size:20px}
+.learn.lens5 .lcard p{font-size:18px;line-height:1.38}
+.learn.lens5 .lcard:nth-child(5){border-right-color:#25a65f}
+.press3{display:flex;gap:14px;align-items:stretch}
+.press3 .press{flex:1 1 0;min-width:0}
+.srcs ul{margin:0;padding:0 22px 0 0;columns:2;column-gap:28px;font-size:17px;line-height:1.55}
+.srcs a,.srcl a{color:#27447f;text-decoration:underline}

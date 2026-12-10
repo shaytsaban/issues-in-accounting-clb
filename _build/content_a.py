@@ -7,7 +7,7 @@ COURSE_SUB = 'ניתוח דוחות כספיים והערכת שווי חברו�
 INST = 'המרכז האקדמי למשפט ולעסקים, רמת גן · החוג לחשבונאות'
 SEM = 'סמסטר א׳ תשפ״ז'
 LESSON = globals().get('LESSON', 1)
-TOTAL_PARTS = {1: 7, 2: 8, 3: 9, 4: 8}[LESSON]
+TOTAL_PARTS = {1: 7, 2: 8, 3: 9, 4: 8, 5: 9}[LESSON]
 # per lesson: deck title, subtitle, chips, cover line and the next meeting. Dates are added after each meeting is taught.
 LMETA = {
  1: dict(date='12.11.2026', h1=('ניתוח דוחות כספיים:', 'יחסי נזילות'), title='מבוא לניתוח דוחות כספיים ויחסי נזילות',
@@ -25,7 +25,11 @@ LMETA = {
  4: dict(date='3.12.2026', draft=True, autofit=True, h1=('יחסי רווחיות:', 'מה נשאר מכל שקל'), title='יחסי רווחיות: רווח גולמי, רווח תפעולי, EBITDA ורווח נקי',
          sub='כמה מכל שקל של מכירות נשאר אחרי עלות המכר, אחרי הוצאות התפעול, אחרי המימון והמס. ולמה שיעור רווח גבוה אינו תמיד חדשות טובות: מודל עסקי, אירועים חד פעמיים, מינוף תפעולי ותקן החכירות.', chip='טיוטה: ייתכנו עדכונים',
          cover='רענון של הרצאה 3; דוח רווח והפסד לכל 100 ש״ח של מכירות וניתוח אנכי; שיעור רווח גולמי, חברה מסחרית מול חברה יצרנית וכוח מיקוח; שיעור רווח תפעולי, דיסקאונט מול פרימיום, אירועים חד פעמיים ומינוף תפעולי; EBITDA ותקן החכירות; שיעור רווח נקי, מבנה ההון ושיעור המס האפקטיבי; ניתוח רווחיות מלא; מגבלות; תרגול עצמי.',
-         next_h='יחסי תשואה ויחסי שוק', next_t='מהרווח על כל שקל של מכירות, אל הרווח על כל שקל שהושקע: תשואה על הנכסים, תשואה על ההון העצמי, והמחיר שהבורסה משלמת על הרווח.')}[LESSON]
+         next_h='יחסי תשואה ויחסי שוק', next_t='מהרווח על כל שקל של מכירות, אל הרווח על כל שקל שהושקע: תשואה על הנכסים, תשואה על ההון העצמי, והמחיר שהבורסה משלמת על הרווח.'),
+ 5: dict(date='10.12.2026', draft=True, autofit=True, h1=('יחסי תשואה ויחסי שוק:', 'מה הרוויח מי שהשקיע'), title='יחסי תשואה ויחסי שוק: ROA, ROE, דופונט, רווח למניה, דיבידנד ומכפילים',
+         sub='כמה רווח הפיק כל שקל של נכסים וכל שקל של בעלי המניות, מה המינוף עושה לתשואה, ואיך מפרקים אותה לשלוש ההרצאות הקודמות. ואז הבורסה: רווח למניה, דיבידנד, מכפיל רווח ומכפיל הון, ומתי מספר נמוך הוא אזהרה.', chip='טיוטה: ייתכנו עדכונים',
+         cover='רענון של הרצאות 1 עד 4 וארבעת המקרים; תשואה על הנכסים, שיעור רווח כפול מחזור; תשואה על ההון העצמי ומינוף פיננסי; פירוק דופונט וגשר ROE; רווח למניה, ממוצע משוקלל, רכישה עצמית ומניות הטבה; שיעור חלוקה, תשואת דיבידנד, מלכודת התשואה וקצב צמיחה בר קיימא; שווי שוק, מכפיל רווח היסטורי ועתידי, מכפיל הון והקשר ל-ROE; נתונים אמיתיים מרמי לוי, שופרסל, לאומי, אפל, קוסטקו ונבידיה; ניתוח תשואה ושוק מלא; מגבלות; תרגול עצמי.',
+         next_h='ניתוח מלא: כל קבוצות היחסים על חברה אחת', next_t='מחברים את שש קבוצות היחסים לשאלת ניתוח אחת: מחשבים, משווים לשנה הקודמת ולענף, וכותבים מסקנה מנומקת אחת שמחברת ביניהן.')}[LESSON]
 XSPECS = []        # every live sheet, in deck order: the practice workbooks are built from these
 SL = []            # every slide, in order
 CUR = [None]       # current part number
@@ -539,5 +543,8 @@ exec(R('content_h.py'))
 exec(R('content_x.py'))
 exec(R('content_x3.py'))
 exec(R('content_x4.py'))
-for _f in {1: ['content_l1a.py', 'content_l1b.py', 'content_l1c.py', 'content_l1d.py'], 2: ['content_l2a.py', 'content_l2b.py', 'content_l2c.py'], 3: ['content_l3a.py', 'content_l3b.py', 'content_l3c.py', 'content_l3d.py'], 4: ['content_l4a.py', 'content_l4b.py', 'content_l4c.py', 'content_l4d.py']}[LESSON]:
+if LESSON >= 5:
+    exec(R('content_x5.py'))
+for _f in {1: ['content_l1a.py', 'content_l1b.py', 'content_l1c.py', 'content_l1d.py'], 2: ['content_l2a.py', 'content_l2b.py', 'content_l2c.py'], 3: ['content_l3a.py', 'content_l3b.py', 'content_l3c.py', 'content_l3d.py'], 4: ['content_l4a.py', 'content_l4b.py', 'content_l4c.py', 'content_l4d.py'],
+           5: ['content_l5a.py', 'content_l5b.py', 'content_l5c.py', 'content_l5d.py', 'content_l5e.py']}[LESSON]:
     exec(R(_f))
