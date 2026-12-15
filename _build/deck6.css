@@ -1,0 +1,134 @@
+/* lecture 6 on: the effort meter, the climb, statements with lit lines, the scorecard, traffic lights, the chain of causes, the conclusion blocks */
+.kick .eff{display:inline-flex;align-items:flex-end;gap:7px;margin-inline-start:14px;padding:2px 10px 2px 8px;border-radius:99px;background:#fff;border:2px solid var(--ec);color:var(--ec);font-size:16.5px;line-height:1.2;vertical-align:middle}
+.kick .eff b{font-weight:800;color:var(--ec)}
+.eff-b{display:inline-flex;align-items:flex-end;gap:3px;height:22px;direction:rtl}
+.eff-b i{display:block;width:7px;height:calc(4px + var(--k) * 3.6px);border-radius:2px;background:#dfe3ec;transform-origin:50% 100%}
+.eff-b i.f{background:var(--ec)}
+.slide.on .eff-b i.f{animation:effUp .5s cubic-bezier(.2,.9,.3,1.35) both;animation-delay:calc(var(--k) * .11s + .15s)}
+@keyframes effUp{from{transform:scaleY(.1);opacity:.2}to{transform:none;opacity:1}}
+@media print{.slide .eff-b i.f{animation:none}}
+
+/* the climb: five steps rising from right to left */
+.clb{position:relative;display:flex;align-items:flex-end;gap:8px;height:150px;margin:6px 0 4px;direction:rtl;max-width:760px}
+.clb.big{height:250px;max-width:none}
+.clb-s{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.clb-c{height:calc(14px + var(--k) * 18px);border-radius:10px 10px 4px 4px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.22)}
+.clb.big .clb-c{height:calc(20px + var(--k) * 30px)}
+.clb-s.done .clb-c{background:var(--ec);border-color:var(--ec);opacity:.55}
+.clb-s.cur .clb-c{background:var(--ec);border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25),0 0 26px var(--ec)}
+.clb-t{display:flex;align-items:baseline;gap:6px;justify-content:center;margin-bottom:4px;color:#c8d4f2}
+.clb-t b{font-size:20px;font-weight:800}.clb-t span{font-size:17px;font-weight:700}
+.clb-s.cur .clb-t{color:#fff}.clb-s.cur .clb-t span{color:#ffd37a}
+.clb-man{position:absolute;bottom:calc(14px + var(--lv) * 18px + 30px);right:calc((var(--lv) - 1) * 20% + 10% - 22px);font-size:40px;line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.slide.on .clb-man{animation:clbHop 1.1s .35s cubic-bezier(.3,.8,.3,1) both}
+@keyframes clbHop{0%{transform:translate(calc(var(--hopx, 150px)),18px);opacity:0}20%{opacity:1}55%{transform:translate(calc(var(--hopx, 150px) / 2),-34px)}100%{transform:none}}
+.clb.big .clb-man{bottom:calc(20px + var(--lv) * 30px + 30px);font-size:52px}
+.pd-note .clb{margin-top:10px}
+/* the climb on a light slide (the effort slide) */
+.lightclb .clb-c{background:#eef1f8;border-color:#d5dbe8}
+.lightclb .clb-t{color:#44506b}.lightclb .clb-s.cur .clb-t{color:#1b2d55}.lightclb .clb-s.cur .clb-t span{color:var(--ec)}
+.lightclb .clb-s.cur .clb-c{box-shadow:0 0 0 4px #fff,0 0 22px var(--ec)}
+.effrow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
+.effc{background:#fff;border-radius:14px;padding:10px 12px;border-top:6px solid var(--ec);box-shadow:0 2px 0 var(--line)}
+.effc b{display:block;font-size:20px;color:var(--ec);font-weight:800}
+.effc p{margin:4px 0 0;font-size:17px;line-height:1.35}
+.effc em{display:block;margin-top:6px;font-style:normal;font-size:16.5px;font-weight:700;color:#5d6a86}
+
+/* a statement with lines lit by clicks */
+.stxw{display:flex;gap:16px;align-items:flex-start}
+.stx-p{flex:0 0 auto;background:#fff;border-radius:14px;padding:8px 14px 10px;box-shadow:0 2px 0 var(--line);border-top:6px solid #27447f}
+.stx-h{font-size:19px;font-weight:800;color:#1b2d55;margin-bottom:2px}.stx-h small{font-size:16.5px;font-weight:700;color:#5d6a86;margin-inline-start:10px}
+table.stx{border-collapse:collapse;font-size:17px;line-height:1.22}
+table.stx th{font-size:16.5px;color:#5d6a86;padding:2px 10px;border-bottom:2px solid #1b2d55;text-align:center}
+table.stx td{padding:1.5px 10px;position:relative;white-space:nowrap}
+table.stx td:first-child{min-width:230px}
+table.stx tr.tot td{font-weight:800;border-top:1.5px solid #1b2d55}
+table.stx tr.h td{font-weight:800;color:#27447f;padding-top:4px}
+.x6hl{position:absolute;inset:0 -2px;border-radius:4px;z-index:0;pointer-events:none}
+.x6hl.x6c1{background:rgba(15,157,144,.22)}.x6hl.x6c2{background:rgba(39,68,127,.18)}.x6hl.x6c3{background:rgba(232,150,12,.25)}
+.x6hl.x6c4{background:rgba(37,166,95,.22)}.x6hl.x6c5{background:rgba(109,77,242,.18)}.x6hl.x6c6{background:rgba(255,106,77,.22)}
+table.stx td>*:not(.x6hl){position:relative}
+.stx-side{flex:1;display:grid;gap:8px}
+.stx-m{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:8px 12px;font-size:17.5px;line-height:1.35;box-shadow:0 2px 0 var(--line)}
+.stx-k{flex:0 0 16px;height:16px;border-radius:4px;margin-top:4px}
+.stx-k.x6c1{background:#0f9d90}.stx-k.x6c2{background:#27447f}.stx-k.x6c3{background:#e8960c}.stx-k.x6c4{background:#25a65f}.stx-k.x6c5{background:#6d4df2}.stx-k.x6c6{background:#ff6a4d}
+
+/* the scorecard */
+.scw{padding:8px 12px}
+table.sc{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:18px}
+table.sc th{font-size:16.5px;color:#5d6a86;font-weight:800;padding:2px 8px;text-align:center;border-bottom:2px solid #1b2d55}
+table.sc th:first-child{text-align:right}
+table.sc td{padding:5px 8px;text-align:center;background:#f7f8fb}
+table.sc td:first-child{border-radius:0 10px 10px 0;text-align:right;font-weight:800;color:#1b2d55}
+table.sc td:last-child{border-radius:10px 0 0 10px}
+table.sc td.b{font-weight:800}
+table.sc tr.st{display:table-row;transform:none}
+.x6ar{font-size:22px;font-weight:800;line-height:1;font-family:Arial,sans-serif}
+.x6ar.ok{color:#25a65f}.x6ar.bad{color:#e0454f}.x6ar.flat{color:#8a94ad}
+.slide.on tr.st.show .x6ar{animation:arIn .7s cubic-bezier(.2,.9,.3,1.4) .25s backwards}
+@keyframes arIn{from{opacity:0}to{opacity:1}}
+.sc-v{display:inline-block;padding:1px 10px;border-radius:99px;font-size:16.5px;font-weight:800}
+.sc-v.ok{background:#e3f6ea;color:#1d7a46}.sc-v.bad{background:#fde2da;color:#b8321b}.sc-v.na{background:#eef1f8;color:#5d6a86}
+.sc-cap{margin:6px 2px 0;font-size:16.5px;color:#5d6a86}
+
+/* six traffic lights */
+.lts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lt{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 2px 0 var(--line);border-right:8px solid #8a94ad}
+.lt.g{border-right-color:#25a65f}.lt.y{border-right-color:#e8b10c}.lt.r{border-right-color:#e0454f}
+.lt-top{display:flex;align-items:center;gap:8px}.lt-top b{font-size:21px;color:#1b2d55;flex:1}.lt-i{font-size:24px}
+.lt-l{display:inline-flex;gap:4px;background:#1b2d55;border-radius:99px;padding:4px 6px}
+.lt-l i{width:14px;height:14px;border-radius:50%;background:#3b4766}
+.lt-l.r i:nth-child(1){background:#ff4d4d;box-shadow:0 0 10px #ff4d4d}
+.lt-l.y i:nth-child(2){background:#ffd21f;box-shadow:0 0 10px #ffd21f}
+.lt-l.g i:nth-child(3){background:#2fe07a;box-shadow:0 0 10px #2fe07a}
+.slide.on .lt.show .lt-l i{animation:ltOn .9s ease both}
+@keyframes ltOn{0%{filter:brightness(.3)}40%{filter:brightness(1.6)}100%{filter:none}}
+.lt-v{font-size:18.5px;font-weight:800;margin:4px 0 2px}.lt-v.g{color:#1d7a46}.lt-v.y{color:#a66a00}.lt-v.r{color:#b8321b}
+.lt p{margin:0;font-size:17px;line-height:1.35}
+
+/* the chain of causes */
+.chain{display:grid;grid-template-columns:repeat(var(--per),1fr);gap:12px 0}
+.ch-w{display:flex;align-items:stretch}
+.ch-a{flex:0 0 30px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#8a94ad}
+.ch-a.x6dn{font-size:26px}
+.ch-n{flex:1;background:#fff;border-radius:14px;padding:8px 12px;border-top:6px solid var(--gc);box-shadow:0 2px 0 var(--line)}
+.ch-top{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.ch-top i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--gc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16.5px}
+.ch-top em{font-style:normal;font-size:16.5px;font-weight:800;color:var(--gc)}
+.ch-n b{display:block;font-size:18.5px;color:#1b2d55;line-height:1.25}
+.ch-n p{margin:3px 0 0;font-size:16.5px;line-height:1.35;color:#2b3550}
+.chain .ch-w:nth-child(4n+1) .ch-a{visibility:hidden;flex-basis:12px}
+.chain .ch-w:first-child .ch-a{display:none}
+
+/* charts of lecture 6 */
+svg.x5.x6wf{max-height:390px}svg.x5.x6gap{max-height:330px}
+
+/* the conclusion, block by block */
+.para{display:grid;gap:8px}
+.pb{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:9px 14px;box-shadow:0 2px 0 var(--line);border-right:8px solid #8a94ad;font-size:19px;line-height:1.4}
+.pb em{flex:0 0 150px;font-style:normal;font-weight:800;font-size:18px}
+.pb.find{border-right-color:#27447f}.pb.find em{color:#27447f}
+.pb.evid{border-right-color:#0f9d90}.pb.evid em{color:#0f9d90}
+.pb.alt{border-right-color:#e8960c}.pb.alt em{color:#a66a00}
+.pb.check{border-right-color:#6d4df2}.pb.check em{color:#6d4df2}
+
+/* optimistic and pessimistic columns */
+.twov{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.twov>div{display:grid;gap:8px;align-content:start}
+.tv-h{font-size:21px;font-weight:800;padding:6px 14px;border-radius:12px;color:#fff}
+.tv-h.op{background:#25a65f}.tv-h.pe{background:#e0454f}
+.tv{background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 2px 0 var(--line);font-size:17.5px;line-height:1.38}
+.tv b{color:#1b2d55}
+.tv small{display:block;margin-top:3px;font-size:16.5px;color:#5d6a86;font-weight:700}
+/* hooks used by scripts, and the next steps of the climb (no extra look) */
+.clb-s.next .clb-c{opacity:.9}
+table.sc tr.sc-row td.sc-r{white-space:nowrap}
+table.srcmap td{vertical-align:top}
+.sorter tr.srow td{vertical-align:middle}
+.actbar .abtn.rst{}
+.clb.sm{height:104px;max-width:640px;gap:6px}
+.clb.sm .clb-c{height:calc(6px + var(--k) * 13px)}
+.clb.sm .clb-t b{font-size:18px}.clb.sm .clb-t span{font-size:16.5px}
+.clb.sm .clb-man{bottom:calc(6px + var(--lv) * 13px + 34px);font-size:32px;--hopx:120px}
+.stx-notes{display:grid;grid-template-columns:repeat(var(--nc),1fr);gap:8px;margin-top:10px}
+.stxw.two{gap:14px;justify-content:center}

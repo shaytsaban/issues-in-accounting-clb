@@ -33,10 +33,11 @@ def render(s, total):
         n = s['part']
         when = f'לתרגול עצמי · כ-{s["mins"]} דקות' if s.get('self') else f'כ-{s["mins"]} דקות'
         note = f'<div class="pd-note">{TX(s["note"])}</div>' if s.get('note') else ''
+        if s.get('lv'): note += f'<div class="pd-note">{CLIMB(s["lv"], sm=True)}</div>'   # lecture 6 on: the effort climb
         return (f'<section class="slide dark pd" id="{s["id"]}" data-title="{s["title"]}" style="--pc:#7fe3d6"><div class="pd-num">{n}</div><div class="pd-in">'
                 f'<div class="kick" style="color:#ffb199"><span>חלק <span class="n">{n}</span> מתוך <span class="n">{total}</span> · {TX(when)}</span></div><div class="pd-h">{s["h"]}</div><div class="pd-q">{TX(s["q"])}</div>{note}'
                 f'<div class="pd-cols"><div class="pd-box"><b>מה נעשה בחלק הזה</b><ul>{"".join("<li>" + TX(x) + "</li>" for x in s["learn"])}</ul></div></div></div></section>')
-    kick = f'<div class="kick"><span>{TX(s["kick"])}</span></div>' if s.get('kick') else ''
+    kick = f'<div class="kick"><span>{TX(s["kick"])}</span>{EFFBAR(s["lv"]) if s.get("lv") else ""}</div>' if s.get('kick') else ''   # lecture 6 on: the effort meter
     body = s['body']
     # Shay, 2026-11-24: no empty halves. From lecture 3 the body of a content slide (not a live sheet) is scaled to fill the free height (autofit.js).
     if LMETA.get('autofit') and 'qslide' not in s['cls'] and 'act xlq' not in body:
@@ -67,6 +68,7 @@ title = f'{COURSE} | הרצאה {LESSON} | {LMETA["title"]}'
 L3CSS = R('deck3.css') if LESSON >= 3 else ''
 L3CSS += R('deck4.css') if LESSON >= 4 else ''   # lecture 4 on   # lecture 3 on: its own styles, so the taught decks rebuild byte-identical
 L3CSS += (R('deck5.css') + R('lab.css')) if LESSON >= 5 else ''   # lecture 5 on: its charts and the blank-sheet lab
+L3CSS += R('deck6.css') if LESSON >= 6 else ''   # lecture 6 on: the effort meter, the climb, the scorecard and the chain
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
         + fonts + base + R('deck.css') + L3CSS + '</style>\n</head>\n<body>\n<div class="stage" id="stage">\n' + slides_html + '\n' + tail
         + '<script>\n(function(){\n' + js + '\n})();\n</script>\n</body>\n</html>\n').replace('¤', '$')
