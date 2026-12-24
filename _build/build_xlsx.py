@@ -97,7 +97,11 @@ def engine_values():
     d = tempfile.mkdtemp(dir=os.environ.get('TMPDIR'))
     try:
         f = os.path.join(d, 'p.json'); json.dump([dict(rows=s['rows'], cols=s['cols'], data=s['data'], sol=s['sol']) for s in XSPECS], open(f, 'w'), ensure_ascii=False)
-        return json.loads(subprocess.run(['node', '-e', js, os.path.join(H, 'xl.js'), f], capture_output=True, text=True, check=True).stdout)
+        eng = os.path.join(H, 'xl.js')
+        if LESSON >= 7:   # the deck of lecture 7 on runs the engine with MEDIAN: check the same one
+            from engine7 import median
+            src = open(eng, encoding='utf8').read(); eng = os.path.join(d, 'xl.js'); open(eng, 'w', encoding='utf8').write(median(src))
+        return json.loads(subprocess.run(['node', '-e', js, eng, f], capture_output=True, text=True, check=True).stdout)
     finally:
         shutil.rmtree(d, True)
 

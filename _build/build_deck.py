@@ -71,10 +71,9 @@ addEventListener('load',()=>{const f=()=>{scrollTo(0,0);document.querySelectorAl
 '''
 if LESSON >= 7:
     # lecture 7 on: the live sheets know MEDIAN (peer multiples); the taught decks keep their engine byte-identical
-    for _a, _b in (("case 'MIN':return nums.length", "case 'MEDIAN':{if(!nums.length)return ERR('#NUM!');const q=[...nums].sort((x,y)=>x-y),h=q.length>>1;return q.length%2?q[h]:(q[h-1]+q[h])/2;}\n    case 'MIN':return nums.length"),
-                   ("'IRR','MAX','MIN'", "'IRR','MAX','MEDIAN','MIN'")):
-        assert js.count(_a) == 1, (_a, js.count(_a))
-        js = js.replace(_a, _b)
+    from engine7 import median
+    js = median(js)
+    js += '\n' + R('fitq7.js')
 title = f'{COURSE} | הרצאה {LESSON} | {LMETA["title"]}'
 L3CSS = R('deck3.css') if LESSON >= 3 else ''
 L3CSS += R('deck4.css') if LESSON >= 4 else ''   # lecture 4 on   # lecture 3 on: its own styles, so the taught decks rebuild byte-identical

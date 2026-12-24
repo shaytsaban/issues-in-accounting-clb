@@ -143,8 +143,11 @@ for n in range(1, TOTAL_PARTS + 1):
     body += f'<section class="part"><h1><span class="sn">{n}</span>{op["h"]}</h1>{inner}</section>'
 used = set(re.findall(r'data-t="(\w+)"', ''.join(s['body'] for s in SL)))
 gl = ''.join(f'<div class="gl"><div class="th">{g["h"]}<small>{g["en"]}</small></div><p><b>בפשטות:</b> {TX(FXW(g["p"]))}</p><p><b>בלשון מקצועית:</b> {TX(FXW(g["f"]))}</p><p><b>דוגמה:</b> {TX(FXW(g["ex"]))}</p><p><b>שימו לב:</b> {TX(FXW(g["tr"]))}</p></div>' for k, g in G.items() if k in used)
-body += f'<section class="part"><h1>מילון מושגים</h1><div class="glc">{gl}</div></section>'
-body += f'<section class="part"><h1>בהרצאה הבאה: {LMETA["next_h"]}</h1><p>' + TX(LMETA['next_t']) + '</p></section>'
+GLS = f'<section class="part"><h1>מילון מושגים</h1><div class="glc">{gl}</div></section>'
+NXT = f'<section class="part"><h1>בהרצאה הבאה: {LMETA["next_h"]}</h1><p>' + TX(LMETA['next_t']) + '</p></section>'
+body += NXT + GLS if LESSON >= 7 else GLS + NXT   # lecture 7 on: the pointer to the next lecture does not fall alone on a last page
+if LESSON >= 7:   # a table head never stays alone at the foot of a page
+    CSS += 'thead,thead tr,table tr:nth-child(-n+2){break-after:avoid}'
 cover = (f'<div class="cover"><div class="c-top">{INST}</div><div class="c-title">{LMETA["h1"][0]} {LMETA["h1"][1]}</div>'
          f'<div class="c-sub">{COURSE}: סיכום מורחב של הרצאה {LESSON}. {LMETA["cover"]}</div><div class="c-line"></div>'
          '<div class="c-meta">' + TX((f'הרצאה {LESSON} · {LMETA["date"]}' if LMETA['date'] else f'הרצאה {LESSON}') + ' · ' + SEM) + '<br>' + TX('כל הגדרות ההרצאה, הדוגמאות, פתרונות הפעילויות, השאלות עם הפתרון בגיליון ומילון המושגים.') + '</div>'
