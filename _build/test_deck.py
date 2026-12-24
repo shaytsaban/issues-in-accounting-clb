@@ -1,5 +1,5 @@
 # Headless test: inject a script into a copy of the deck, read the JSON from data-test in the dumped DOM.
-import json, os, re, subprocess, sys, tempfile, html as hh
+import concurrent.futures as cf, json, os, re, subprocess, sys, tempfile, html as hh
 H = os.path.dirname(os.path.abspath(__file__))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, '..', 'lectures', 'lecture-1', 'presentation.html')
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
@@ -20,7 +20,7 @@ function measure(s,i,tag){const foot=s.querySelector('.ft');const limit=foot?720
  if(worst>limit+.5||wl<-.5||wr>1280.5)R.overflow.push({i:i+1,id:s.id,tag,bottom:Math.round(worst),limit,who,l:Math.round(wl),r:Math.round(wr)});}
 const loose=(root,id)=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode())){const p=t.parentElement;if(!p||p.closest('svg,code,.xl-g,.xl-top,script,style'))continue;if(getComputedStyle(p).direction!=='rtl')continue;const v=t.nodeValue;if(/−/.test(v)||/(^|[\s(:])=[A-Za-z(¤$\d]/.test(v))R.loose.push({id,t:v.trim().slice(0,50)});}};
 R.loose=[];
-D.slides.forEach((s,i)=>{D.show(i);D.setAll(s,true);measure(s,i,'open');solveWidgets(s);measure(s,i,'solved');loose(s,s.id);
+D.slides.forEach((s,i)=>{if(i%SN!==SK)return;D.show(i);D.setAll(s,true);measure(s,i,'open');solveWidgets(s);measure(s,i,'solved');loose(s,s.id);
  s.querySelectorAll('.eq').forEach(e=>{const box=e.closest('.card,.solw,.cout,.fm,td,.slide');const g=document.createRange();g.selectNodeContents(e);const a=g.getBoundingClientRect(),b=box.getBoundingClientRect();if(a.left<b.left-1||a.right>b.right+1)R.eqwide.push({id:s.id,t:e.textContent.slice(0,50)});});
  const tw=document.createTreeWalker(s,NodeFilter.SHOW_TEXT);let n;const seen={};while((n=tw.nextNode())){if(!n.nodeValue.trim())continue;const p=n.parentElement;if(p.closest('.ft,sup,sub,tspan'))continue;/* the sheet's ribbon, tool buttons and grid are sized like real Excel */if(p.closest('.xl-rib,.xl-tools,.xl-top,.xl-g'))continue;if(p.closest('[style*="display:none"],.tasktxt.sm')&&getComputedStyle(p.closest('.tasktxt')||p).display==='none')continue;let fs=parseFloat(getComputedStyle(p).fontSize);const svg=p.closest('svg');if(svg){const vb=svg.viewBox.baseVal.width;fs*=svg.getBoundingClientRect().width/(stage.getBoundingClientRect().width/1280)/vb;if(fs<13.5)seen['svg '+fs.toFixed(1)]=n.nodeValue.slice(0,24);}else if(fs<16.5)seen[fs]=n.nodeValue.slice(0,24);}
  if(Object.keys(seen).length)R.small.push({id:s.id,seen});
@@ -31,26 +31,26 @@ D.slides.forEach((s,i)=>{D.show(i);D.setAll(s,true);measure(s,i,'open');solveWid
  s.querySelectorAll('.mc').forEach(m=>{m.classList.remove('done');m.querySelectorAll('.o').forEach(o=>o.classList.remove('ok','bad'));});D.setAll(s,false);});
 
 // bidi by measurement: inside an LTR run the first character must sit left of the last
-R.bidiM={checked:0,bad:[]};D.slides.forEach((s,i)=>{D.show(i);D.setAll(s,true);s.querySelectorAll('.eq,.m,.n').forEach(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);const ts=[];let t;while(t=w.nextNode())if(t.nodeValue.trim())ts.push(t);if(!ts.length)return;const a=ts[0],b=ts[ts.length-1];const ia=a.nodeValue.search(/\S/),ib=b.nodeValue.length-1-b.nodeValue.split('').reverse().join('').search(/\S/);if(a===b&&ia>=ib)return;const r=document.createRange();r.setStart(a,ia);r.setEnd(a,ia+1);const x=r.getBoundingClientRect();r.setStart(b,ib);r.setEnd(b,ib+1);const y=r.getBoundingClientRect();if(x.width===0||y.width===0||e.closest('.frac')||e.querySelector('.frac')&&false)return;R.bidiM.checked++;if(x.left>y.left+0.5&&Math.abs(x.top-y.top)<4)R.bidiM.bad.push({id:s.id,t:e.textContent.slice(0,40)});});D.setAll(s,false);});
+R.bidiM={checked:0,bad:[]};D.slides.forEach((s,i)=>{if(i%SN!==SK)return;D.show(i);D.setAll(s,true);s.querySelectorAll('.eq,.m,.n').forEach(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);const ts=[];let t;while(t=w.nextNode())if(t.nodeValue.trim())ts.push(t);if(!ts.length)return;const a=ts[0],b=ts[ts.length-1];const ia=a.nodeValue.search(/\S/),ib=b.nodeValue.length-1-b.nodeValue.split('').reverse().join('').search(/\S/);if(a===b&&ia>=ib)return;const r=document.createRange();r.setStart(a,ia);r.setEnd(a,ia+1);const x=r.getBoundingClientRect();r.setStart(b,ib);r.setEnd(b,ib+1);const y=r.getBoundingClientRect();if(x.width===0||y.width===0||e.closest('.frac')||e.querySelector('.frac')&&false)return;R.bidiM.checked++;if(x.left>y.left+0.5&&Math.abs(x.top-y.top)<4)R.bidiM.bad.push({id:s.id,t:e.textContent.slice(0,40)});});D.setAll(s,false);});
 // reveals
-D.slides.forEach((s,i)=>{const nb=[...s.querySelectorAll('.sheet')].reduce((t,x)=>t+(x.__api&&x.__api.buildCount?x.__api.buildCount():0),0);[...s.querySelectorAll('.sheet')].forEach(x=>x.__api&&x.__api.built&&x.__api.built()&&0);const g=D.groups(s).length+nb;D.show(i);let c=0;while(D.pending(s).length&&c<60){D.next();c++;}if(c!==g||D.cur()!==i)R.reveal.push({id:s.id,g,c});let b=0;const anyBuilt=()=>[...s.querySelectorAll('.sheet')].some(x=>x.__api&&x.__api.built&&x.__api.built()>0);while((D.groups(s).some(x=>x[0].classList.contains('show'))||anyBuilt())&&b<60){D.prev();b++;}if(b!==g||D.cur()!==i)R.reveal.push({id:s.id,back:b,g});});
-D.show(0);let k=0;while(D.cur()<D.slides.length-1&&k<2000){D.next();k++;}R.walked=[k,D.cur()];
+D.slides.forEach((s,i)=>{if(i%SN!==SK)return;const nb=[...s.querySelectorAll('.sheet')].reduce((t,x)=>t+(x.__api&&x.__api.buildCount?x.__api.buildCount():0),0);[...s.querySelectorAll('.sheet')].forEach(x=>x.__api&&x.__api.built&&x.__api.built()&&0);const g=D.groups(s).length+nb;D.show(i);let c=0;while(D.pending(s).length&&c<60){D.next();c++;}if(c!==g||D.cur()!==i)R.reveal.push({id:s.id,g,c});let b=0;const anyBuilt=()=>[...s.querySelectorAll('.sheet')].some(x=>x.__api&&x.__api.built&&x.__api.built()>0);while((D.groups(s).some(x=>x[0].classList.contains('show'))||anyBuilt())&&b<60){D.prev();b++;}if(b!==g||D.cur()!==i)R.reveal.push({id:s.id,back:b,g});});
+if(SK===0){D.show(0);let k=0;while(D.cur()<D.slides.length-1&&k<2000){D.next();k++;}R.walked=[k,D.cur()];}
 // mc
-document.querySelectorAll('.mc').forEach(m=>{const a=+m.dataset.a,os=[...m.querySelectorAll('.o')],w=m.querySelector('.w');D.go(m.closest('.slide').id);const wrong=(a+1)%os.length;os[wrong].click();let ok=os[wrong].classList.contains('bad')&&os[a].classList.contains('ok')&&getComputedStyle(w).display!=='none';m.classList.remove('done');os.forEach(o=>o.classList.remove('ok','bad'));os[a].click();ok=ok&&os[a].classList.contains('ok')&&!os[wrong].classList.contains('bad');m.classList.remove('done');os.forEach(o=>o.classList.remove('ok','bad'));R.mc.push(ok?1:m.id);});
+document.querySelectorAll('.mc').forEach((m,mi)=>{if(mi%SN!==SK)return;const a=+m.dataset.a,os=[...m.querySelectorAll('.o')],w=m.querySelector('.w');D.go(m.closest('.slide').id);const wrong=(a+1)%os.length;os[wrong].click();let ok=os[wrong].classList.contains('bad')&&os[a].classList.contains('ok')&&getComputedStyle(w).display!=='none';m.classList.remove('done');os.forEach(o=>o.classList.remove('ok','bad'));os[a].click();ok=ok&&os[a].classList.contains('ok')&&!os[wrong].classList.contains('bad');m.classList.remove('done');os.forEach(o=>o.classList.remove('ok','bad'));R.mc.push(ok?1:m.id);});
 const A=(id,kind,ok,more)=>R.act.push({id,kind,ok:!!ok,...more});
 const q=(s,r=document)=>r.querySelector(s),qq=(s,r=document)=>[...r.querySelectorAll(s)];const XLA=window.__XL;
 // sorter
-qq('.sorter').forEach(b=>{D.go(b.closest('.slide').id);q('.rst',b).click();const rows=qq('.srow',b),fb=q('.fbbar',b);let ok=true;rows.forEach(r=>{const a=+r.dataset.a,so=qq('.so',r),w=(a+1)%so.length;so[w].click();ok=ok&&so[w].classList.contains('bad')&&fb.classList.contains('wrong')&&!r.classList.contains('solved');so[a].click();ok=ok&&r.classList.contains('solved')&&fb.classList.contains('good');});ok=ok&&q('.score',b).textContent===rows.length+' / '+rows.length;q('.rst',b).click();ok=ok&&q('.score',b).textContent==='0 / '+rows.length;A(b.id,'sorter',ok);});
+qq('.sorter').forEach((b,bi)=>{if(bi%SN!==SK)return;D.go(b.closest('.slide').id);q('.rst',b).click();const rows=qq('.srow',b),fb=q('.fbbar',b);let ok=true;rows.forEach(r=>{const a=+r.dataset.a,so=qq('.so',r),w=(a+1)%so.length;so[w].click();ok=ok&&so[w].classList.contains('bad')&&fb.classList.contains('wrong')&&!r.classList.contains('solved');so[a].click();ok=ok&&r.classList.contains('solved')&&fb.classList.contains('good');});ok=ok&&q('.score',b).textContent===rows.length+' / '+rows.length;q('.rst',b).click();ok=ok&&q('.score',b).textContent==='0 / '+rows.length;A(b.id,'sorter',ok);});
 // numq
-qq('.numq').forEach(b=>{D.go(b.closest('.slide').id);const i=q('input',b),c=q('.chk',b),fb=q('.fbbar',b),a=+b.dataset.a;i.value=String(a+7);c.click();let ok=fb.classList.contains('wrong');i.value='abc';c.click();ok=ok&&fb.classList.contains('wrong');i.value=String(a);c.click();ok=ok&&fb.classList.contains('good')&&b.classList.contains('solved');i.value='';fb.className='fbbar';b.classList.remove('solved');A(b.id,'numq',ok);});
+qq('.numq').forEach((b,bi)=>{if(bi%SN!==SK)return;D.go(b.closest('.slide').id);const i=q('input',b),c=q('.chk',b),fb=q('.fbbar',b),a=+b.dataset.a;i.value=String(a+7);c.click();let ok=fb.classList.contains('wrong');i.value='abc';c.click();ok=ok&&fb.classList.contains('wrong');i.value=String(a);c.click();ok=ok&&fb.classList.contains('good')&&b.classList.contains('solved');i.value='';fb.className='fbbar';b.classList.remove('solved');A(b.id,'numq',ok);});
 // draw: real pointer events on the first handle, then the API for the rest
-qq('.draw').forEach(b=>{D.go(b.closest('.slide').id);const C=JSON.parse(b.dataset.cfg),svg=q('svg',b),fb=q('.fbbar',b);let ok=true,solved=0;
+qq('.draw').forEach((b,bi)=>{if(bi%SN!==SK)return;D.go(b.closest('.slide').id);const C=JSON.parse(b.dataset.cfg),svg=q('svg',b),fb=q('.fbbar',b);let ok=true,solved=0;
  const circ=()=>q('.hd[data-i="0"] circle',svg);const r=circ().getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;const k=svg.getBoundingClientRect().height/430;
  const pe=(t,x,y)=>new PointerEvent(t,{bubbles:true,clientX:x,clientY:y,pointerId:1,pointerType:'mouse'});circ().dispatchEvent(pe('pointerdown',cx,cy));svg.dispatchEvent(pe('pointermove',cx,cy+100*k));svg.dispatchEvent(pe('pointerup',cx,cy+100*k));
  const moved=parseFloat(circ().getAttribute('cy'));ok=ok&&Math.abs(moved-(30+(40-0)/(80)*(430-30-46))-100)<12;R.dragY=moved;
  C.tasks.forEach((T,i)=>{const w=T.pts.map(x=>x+2);b.__set(w);q('.chk',b).click();ok=ok&&fb.classList.contains('wrong');b.__set(T.pts);q('.chk',b).click();ok=ok&&fb.classList.contains('good');if(fb.classList.contains('good'))solved++;if(!q('.nxt',b).disabled)q('.nxt',b).click();measure(b.closest('.slide'),99,'draw');});A(b.id,'draw',ok&&solved===C.tasks.length,{solved});});
 // embedded Excel: every sheet rejects wrong input, then accepts typed formulas; buttons work
-qq('.xlq').forEach(b=>{D.go(b.closest('.slide').id);const C=JSON.parse(b.dataset.cfg),h=q('.sheet',b),api=h.__api,fb=()=>q('.xl-fb',b).textContent;let ok=true;const btn=x=>q(`[data-x="${x}"]`,b);
+qq('.xlq').forEach((b,bi)=>{if(bi%SN!==SK)return;D.go(b.closest('.slide').id);const C=JSON.parse(b.dataset.cfg),h=q('.sheet',b),api=h.__api,fb=()=>q('.xl-fb',b).textContent;let ok=true;const btn=x=>q(`[data-x="${x}"]`,b);
  const clear=()=>btn('reset').click();clear();
  btn('check').click();ok=ok&&q('.xl-no',b)!==null;
  if(!C.values){C.targets.forEach(a=>api.put(a,'12345'));btn('check').click();ok=ok&&q('.xl-no',b)!==null&&/ערך ולא נוסחה|אינו תואם/.test(fb());measure(b.closest('.slide'),99,'xl-wrong');}
@@ -92,7 +92,7 @@ qq('.xlq').forEach(b=>{D.go(b.closest('.slide').id);const C=JSON.parse(b.dataset
 R.build=[];qq('.xlq').forEach(b=>{const C=JSON.parse(b.dataset.cfg);if(!C.build)return;const api=q('.sheet',b).__api;D.go(b.closest('.slide').id);api.buildBackAll&&api.buildBackAll();const empty=C.build.every(st=>st.cells.every(a=>!api.raw(a)));let ok=empty;C.build.forEach((st,k)=>{D.next();ok=ok&&st.cells.every(a=>api.raw(a)===C.bdata[a])&&/בניית התבנית/.test(q('.xl-fb',b).textContent);loose(q('.xl-fb',b),b.id+' build');measure(b.closest('.slide'),99,'build');});R.build.push({id:b.id,ok,n:C.build.length});});
 R.mcNoSheet=qq('.mc').filter(m=>!m.closest('.qx')).map(m=>m.id);
 // exercises with hints
-qq('.sv').forEach(b=>{D.go(b.closest('.slide').id);const ps=qq('.svp',b),fb=q('.fbbar',b);const fill=f=>ps.forEach(p=>{q('input',p).value=f(+p.dataset.a);});fill(a=>a+9);q('.chk',b).click();let ok=fb.classList.contains('wrong');q('.hnt',b).click();ok=ok&&/רמז/.test(fb.textContent);q('.rmd',b).click();ok=ok&&fb.textContent.length>5;q('.prt',b).click();ok=ok&&qq('.svs.on',b).length===1;q('.ful',b).click();ok=ok&&qq('.svs.on',b).length===qq('.svs',b).length;fill(a=>a);q('.chk',b).click();ok=ok&&fb.classList.contains('good');measure(b.closest('.slide'),99,'sv-full');q('.rst',b).click();ok=ok&&qq('.svs.on',b).length===0;A(b.id,'sv',ok);});
+qq('.sv').forEach((b,bi)=>{if(bi%SN!==SK)return;D.go(b.closest('.slide').id);const ps=qq('.svp',b),fb=q('.fbbar',b);const fill=f=>ps.forEach(p=>{q('input',p).value=f(+p.dataset.a);});fill(a=>a+9);q('.chk',b).click();let ok=fb.classList.contains('wrong');q('.hnt',b).click();ok=ok&&/רמז/.test(fb.textContent);q('.rmd',b).click();ok=ok&&fb.textContent.length>5;q('.prt',b).click();ok=ok&&qq('.svs.on',b).length===1;q('.ful',b).click();ok=ok&&qq('.svs.on',b).length===qq('.svs',b).length;fill(a=>a);q('.chk',b).click();ok=ok&&fb.classList.contains('good');measure(b.closest('.slide'),99,'sv-full');q('.rst',b).click();ok=ok&&qq('.svs.on',b).length===0;A(b.id,'sv',ok);});
 // a cartoon must not sit on other content
 R.toon=[];D.slides.forEach((s,i)=>{const t=s.querySelector('.toon,.meme.corner');if(!t)return;D.show(i);D.setAll(s,true);const T=t.getBoundingClientRect();s.querySelectorAll('.card,table,.band,.mc,.fbbar,.rl .sp,.rl .eq,.lead,.act,.steps').forEach(e=>{if(e.contains(t)||t.contains(e))return;const r=e.getBoundingClientRect();if(r.width&&r.left<T.right-2&&r.right>T.left+2&&r.top<T.bottom-2&&r.bottom>T.top+2)R.toon.push({id:s.id,on:e.className});});D.setAll(s,false);});
 qq('[data-t]').forEach(t=>{if(!D.G[t.dataset.t])R.terms.push(t.dataset.t);});
@@ -103,16 +103,31 @@ R.count=D.slides.length;R.mcN=qq('.mc').length;R.actN=R.act.length;
 document.documentElement.setAttribute('data-test',JSON.stringify(R));
 })();
 '''
-html = open(SRC, encoding='utf8').read().replace('window.__deck={', 'window.__deckT={G,')
-html = html.replace('</body>', '<script>(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){window.__autofit&&window.__autofit();' + TEST + '});</script></body>')
+# The deck is checked by several browsers at once, each on its own share of the slides and activities (SN shares); the shares are merged below.
+SN = int(os.environ.get('SHARDS', '4'))
+base = open(SRC, encoding='utf8').read().replace('window.__deck={', 'window.__deckT={G,')
 d = tempfile.mkdtemp(dir=os.environ.get('TMPDIR'))
 import atexit, shutil; atexit.register(shutil.rmtree, d, True)
-p = os.path.join(d, 't.html'); open(p, 'w', encoding='utf8').write(html)
-out = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', f'--user-data-dir={d}/prof', '--window-size=1280,764', '--virtual-time-budget=60000', '--dump-dom', 'file://' + p], capture_output=True, text=True, timeout=900).stdout
-m = re.search(r'<html[^>]*data-test="([^"]*)"', out)
-if not m:
-    print('NO RESULT', re.findall(r'data-err="([^"]*)"', out)[:1]); sys.exit(1)
-R = json.loads(hh.unescape(m.group(1)))
+def share(k):
+    html = base.replace('</body>', f'<script>window.SN={SN};window.SK={k};(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){{window.__autofit&&window.__autofit();' + TEST + '});</script></body>')
+    p = os.path.join(d, f't{k}.html'); open(p, 'w', encoding='utf8').write(html)
+    out = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', f'--user-data-dir={d}/prof{k}', '--window-size=1280,764', '--virtual-time-budget=60000', '--dump-dom', 'file://' + p], capture_output=True, text=True, timeout=900).stdout
+    m = re.search(r'<html[^>]*data-test="([^"]*)"', out)
+    if not m:
+        print('NO RESULT, share', k, re.findall(r'data-err="([^"]*)"', out)[:1]); return None
+    return json.loads(hh.unescape(m.group(1)))
+with cf.ThreadPoolExecutor(SN) as ex:
+    RS = list(ex.map(share, range(SN)))
+if None in RS: sys.exit(1)
+R = RS[0]
+WHOLE = {'terms', 'unusedTerms', 'go', 'build', 'mcNoSheet', 'toon'}   # every browser checks these on the whole deck
+for Q in RS[1:]:
+    for key, v in Q.items():
+        if key in WHOLE: continue
+        if isinstance(v, list) and key != 'walked': R[key] = R.get(key, []) + v
+    R['bidiM'] = {'checked': R['bidiM']['checked'] + Q['bidiM']['checked'], 'bad': R['bidiM']['bad'] + Q['bidiM']['bad']}
+    R['abbr'] = {**Q['abbr'], **R['abbr']}
+R['actN'] = len(R['act'])
 print('slides', R['count'], 'mc', R['mcN'], 'walk', R['walked'], 'dragY', R.get('dragY'))
 print('errors', R['errors'])
 print('overflow', len(R['overflow']));[print('  ', o) for o in R['overflow']]

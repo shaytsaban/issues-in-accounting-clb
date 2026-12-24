@@ -64,11 +64,23 @@ if LESSON >= 5:
         assert js.count(_a) == 1, _a
         js = js.replace(_a, _b)
     js += '\n' + R('lab.js')
+if LESSON >= 6:
+    # opening a slide by a direct link: the browser's own jump to the id shifts the stage; put it back
+    js += '''
+addEventListener('load',()=>{const f=()=>{scrollTo(0,0);document.querySelectorAll('.stage,.slide.on,.slide.act').forEach(e=>{e.scrollLeft=0;e.scrollTop=0});};f();setTimeout(f,120);});
+'''
+if LESSON >= 7:
+    # lecture 7 on: the live sheets know MEDIAN (peer multiples); the taught decks keep their engine byte-identical
+    for _a, _b in (("case 'MIN':return nums.length", "case 'MEDIAN':{if(!nums.length)return ERR('#NUM!');const q=[...nums].sort((x,y)=>x-y),h=q.length>>1;return q.length%2?q[h]:(q[h-1]+q[h])/2;}\n    case 'MIN':return nums.length"),
+                   ("'IRR','MAX','MIN'", "'IRR','MAX','MEDIAN','MIN'")):
+        assert js.count(_a) == 1, (_a, js.count(_a))
+        js = js.replace(_a, _b)
 title = f'{COURSE} | הרצאה {LESSON} | {LMETA["title"]}'
 L3CSS = R('deck3.css') if LESSON >= 3 else ''
 L3CSS += R('deck4.css') if LESSON >= 4 else ''   # lecture 4 on   # lecture 3 on: its own styles, so the taught decks rebuild byte-identical
 L3CSS += (R('deck5.css') + R('lab.css')) if LESSON >= 5 else ''   # lecture 5 on: its charts and the blank-sheet lab
 L3CSS += R('deck6.css') if LESSON >= 6 else ''   # lecture 6 on: the effort meter, the climb, the scorecard and the chain
+L3CSS += R('deck7.css') if LESSON >= 7 else ''   # lecture 7 on: value blocks, the fair value levels, the range chart
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
         + fonts + base + R('deck.css') + L3CSS + '</style>\n</head>\n<body>\n<div class="stage" id="stage">\n' + slides_html + '\n' + tail
         + '<script>\n(function(){\n' + js + '\n})();\n</script>\n</body>\n</html>\n').replace('¤', '$')

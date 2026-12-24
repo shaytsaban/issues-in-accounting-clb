@@ -132,3 +132,25 @@ table.srcmap td{vertical-align:top}
 .clb.sm .clb-man{bottom:calc(6px + var(--lv) * 13px + 34px);font-size:32px;--hopx:120px}
 .stx-notes{display:grid;grid-template-columns:repeat(var(--nc),1fr);gap:8px;margin-top:10px}
 .stxw.two{gap:14px;justify-content:center}
+
+/* 24.12.2026, after the hostile student's reading: one colour per group in the whole lecture, the link map, the writing blocks */
+.grp6 .g6c:nth-child(1){border-top-color:#0f9d90}.grp6 .g6c:nth-child(2){border-top-color:#27447f}.grp6 .g6c:nth-child(3){border-top-color:#e8960c}
+.grp6 .g6c:nth-child(4){border-top-color:#25a65f}.grp6 .g6c:nth-child(5){border-top-color:#6d4df2}.grp6 .g6c:nth-child(6){border-top-color:#ff6a4d}
+table.sc td.sc-r{white-space:normal!important}
+table.sc td:nth-child(n+2){white-space:nowrap}
+.sc-v{white-space:nowrap;padding:1px 8px}
+.lm{display:grid;gap:12px}
+.lm-row{display:grid;grid-template-columns:132px 1fr;gap:12px;align-items:stretch}
+.lm-t{background:#1b2d55;color:#fff;border-radius:12px;padding:8px 12px;font-size:17.5px;font-weight:800;line-height:1.3;display:flex;align-items:center}
+.lm-row.end .lm-t{background:#c4421f}
+.lm-c{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:22px}
+.lm-n{position:relative;background:#fff;border-radius:12px;padding:7px 12px 8px;border-top:6px solid var(--gc);box-shadow:0 2px 0 var(--line)}
+.lm-n em{font-style:normal;font-size:16.5px;font-weight:800;color:var(--gc)}
+.lm-n b{display:block;font-size:18.5px;color:#1b2d55;line-height:1.25}
+.lm-n p{margin:2px 0 0;font-size:16.5px;line-height:1.35}
+.lm-n:not(:last-child)::after{content:'◀';position:absolute;left:-19px;top:40%;font-size:17px;color:#5d6a86}
+.pb.wr4{align-items:stretch}.pb.wr4>span{flex:1;display:grid;gap:3px}.pb.wr4 i{font-style:normal;color:#44506b;font-size:17.5px}
+.pb.wr4 textarea{width:100%;border:2px solid #d5dbe8;border-radius:10px;padding:5px 10px;font:inherit;font-size:18px;line-height:1.35;resize:none;background:#fbfcfe;direction:rtl}
+.pb.wr4 textarea:focus{outline:none;border-color:#0f9d90;background:#fff}
+svg.x6ind{display:block;width:100%;height:42px}
+@media print{.lm-n::after{display:none}}

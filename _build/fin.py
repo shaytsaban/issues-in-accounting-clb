@@ -94,6 +94,7 @@ def ROUND(x, d=0):
 def SUM(*a): return sum(_flat(a))
 def AVERAGE(*a): v = _flat(a); return sum(v) / len(v)
 def MIN(*a): return min(_flat(a))
+def MEDIAN(*a): v = sorted(_flat(a)); h = len(v) // 2; return v[h] if len(v) % 2 else (v[h - 1] + v[h]) / 2
 def MAX(*a): return max(_flat(a))
 def ABS(x): return abs(x)
 def POWER(a, b): return a ** b
@@ -102,7 +103,7 @@ def IF(c, a, b=False): return a if c else b
 def SUMPRODUCT(*ls): return sum(math.prod(x if isinstance(x, (int, float)) else 0 for x in t) for t in zip(*ls))
 
 
-FUN = dict(PV=PV, FV=FV, PMT=PMT, NPER=NPER, RATE=RATE, NPV=NPV, IRR=IRR, ROUND=ROUND, SUM=SUM, AVERAGE=AVERAGE, MIN=MIN, MAX=MAX, ABS=ABS, POWER=POWER, SQRT=SQRT, IF=IF, SUMPRODUCT=SUMPRODUCT)
+FUN = dict(PV=PV, FV=FV, PMT=PMT, NPER=NPER, RATE=RATE, NPV=NPV, IRR=IRR, ROUND=ROUND, SUM=SUM, AVERAGE=AVERAGE, MIN=MIN, MEDIAN=MEDIAN, MAX=MAX, ABS=ABS, POWER=POWER, SQRT=SQRT, IF=IF, SUMPRODUCT=SUMPRODUCT)
 
 
 def to_py(f):

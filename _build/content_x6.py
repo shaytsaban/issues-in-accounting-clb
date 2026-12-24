@@ -88,16 +88,17 @@ def _f6(v):
 
 # ---------------------------------------------------------------- the scorecard: two years, the trend, the industry
 def _fmt6(v, f):
-    if v is None: return 'אין נתון'
+    if v is None: return ''
     if f == 'pct1': return f'{v * 100:.1f}%'
     if f == 'num0': return f'{v:,.0f}'
     if f == 'num1': return f'{v:.1f}'
     return f'{v:.2f}'
 
 
-def SCORE(rows, n0=1, cap=''):
+def SCORE(rows, n0=1, cap='', ask=False):
     """rows: (ratio, 2025, 2024, industry or None, +1 when higher is better / -1 when lower is better / 0 neutral, format).
-    One row per click: the trend arrow turns into place, and the verdict against the industry lights up."""
+    One row per click: the trend arrow turns into place, and the verdict against the industry lights up.
+    ask=True: the numbers are on the slide from the start, and only the arrow and the verdict wait for the click, so the class judges first."""
     def verdict(v, ind, good):
         if ind is None or not good: return ('na', 'אין ממוצע ענפי' if ind is None else 'תלוי בהקשר')
         return ('ok', 'טוב מהענף') if (v - ind) * good > 0 else ('bad', 'חלש מהענף')
@@ -114,6 +115,10 @@ def SCORE(rows, n0=1, cap=''):
     for k, (r, a, b_, i, g, f) in enumerate(rows):
         tc, ta, tt = trend(a, b_, g)
         vc, vt = verdict(a, i, g)
+        if ask and n0:
+            out += (f'<tr class="sc-row"><td class="sc-r">{TX(r)}</td><td class="amt b">{TX(_fmt6(a, f))}</td><td class="amt">{TX(_fmt6(b_, f))}</td>'
+                    f'<td>{ST(n0 + k, ta, tag="span", cls=f"x6ar {tc}")}</td><td class="amt">{TX(_fmt6(i, f))}</td><td>{ST(n0 + k, vt, tag="span", cls=f"sc-v {vc}")}</td></tr>')
+            continue
         cells = (f'<td class="sc-r">{TX(r)}</td><td class="amt b">{TX(_fmt6(a, f))}</td><td class="amt">{TX(_fmt6(b_, f))}</td>'
                  f'<td><span class="x6ar {tc}" title="{tt}">{ta}</span></td><td class="amt">{TX(_fmt6(i, f))}</td><td><span class="sc-v {vc}">{vt}</span></td>')
         out += ST(n0 + k, cells, tag='tr', cls='sc-row') if n0 else f'<tr class="sc-row">{cells}</tr>'
@@ -212,3 +217,40 @@ def PARA(blocks, n0=1):
     if MODE == 'pdf':
         return '<div class="band note">' + ' '.join(f'<b>{TX(l)}:</b> {TX(t)}' for k, l, t in blocks) + '</div>'
     return '<div class="para">' + ''.join(ST(n0 + i, f'<em>{TX(l)}</em><span>{TX(t)}</span>', cls=f'pb {k} pop') for i, (k, l, t) in enumerate(blocks)) + '</div>'
+
+
+# a plus sign belongs to its number, as the minus does: '+44%' stays in one left to right run (lecture 6 on; the taught decks keep the old pattern).
+# A number after a Latin name, as in IFRS 16, stays with the name: isolating it turned the pair around.
+import lib as _lib
+_lib.NUM = re.compile(r'(?<![A-Z] )(?:(?<![^\s(>])[+−-]|(?<![\w.,/]))(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?%?|\d+(?:\.\d+)*%?)')
+
+
+# ---------------------------------------------------------------- how the findings of the groups explain each other (24.12.2026, from the hostile student's reading)
+def LINKMAP(lanes, end, n0=1):
+    """lanes: (title, [(group, headline, small line)]); end: the same kind of list, where the lanes meet. One box per click, an arrow into each."""
+    if MODE == 'pdf':
+        return ''.join(f'<p><b>{TX(t)}</b></p><ol class="pl">' + ''.join(f'<li><b>{TX(h)}</b> ({G6NAME.get(g, g)}): {TX(x)}</li>' for g, h, x in ns) + '</ol>' for t, ns in list(lanes) + [end])
+    n, out = n0, ''
+    for i, (t, ns) in enumerate(list(lanes) + [end]):
+        row = ''
+        for g, h, x in ns:
+            row += ST(n, f'<em>{G6NAME.get(g, g)}</em><b>{TX(h)}</b><p>{TX(x)}</p>', cls='lm-n pop').replace('lm-n pop"', f'lm-n pop" style="--gc:{G6COL.get(g, "#5d6a86")}"', 1)
+            n += 1
+        out += f'<div class="lm-row{" end" if i == len(lanes) else ""}"><div class="lm-t">{TX(t)}</div><div class="lm-c" style="--n:{len(ns)}">{row}</div></div>'
+    return f'<div class="lm">{out}</div>'
+
+
+def WRITE4(rows):
+    """Four blocks the student writes before seeing a model answer. rows: (kind, label, guiding question)."""
+    if MODE == 'pdf':
+        return '<ul class="pl">' + ''.join(f'<li><b>{TX(l)}:</b> {TX(q)}</li>' for k, l, q in rows) + '</ul>'
+    return '<div class="para">' + ''.join(f'<label class="pb {k} wr4"><em>{TX(l)}</em><span><i>{TX(q)}</i><textarea rows="2" spellcheck="false" aria-label="{l}"></textarea></span></label>' for k, l, q in rows) + '</div>'
+
+
+def INDSTRIP(a, b, n, maxd, W=1000, txt=''):
+    """The industry's self-financed period on the very scale of CYCLE_TL above it (same x0, x1 and maxd), so the two bars compare by length."""
+    if MODE == 'pdf': return ''
+    x0, x1 = 46, W - 70
+    X = lambda d: x0 + (x1 - x0) * d / maxd
+    return ST(n, f'<svg class="x6ind" viewBox="0 0 {W} 50" dir="ltr" role="img" aria-label="מחזור המרת המזומן בענף"><rect x="{X(a):.1f}" y="3" width="{X(b) - X(a):.1f}" height="42" rx="12" fill="#dcf5e6" stroke="#107c41" stroke-width="3.5"/>'
+                 f'<text x="{(X(a) + X(b)) / 2:.1f}" y="32" text-anchor="middle" font-size="22" font-weight="800" fill="#107c41" direction="rtl">{txt}</text></svg>')
