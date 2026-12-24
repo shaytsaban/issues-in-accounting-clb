@@ -1,4 +1,4 @@
-# Lecture 5 (10.12.2026, draft), opening and parts 1-2: a staged recap of lectures 1-4 and their cases, then return on assets (ROA),
+# Lecture 5 (10.12.2026), opening and parts 1-2: a staged recap of lectures 1-4 and their cases, then return on assets (ROA),
 # ROA as net margin times asset turnover, and real companies on the iso-ROA chart.
 # Source: Shay's course notes, meeting 5 (return ratios and market ratios). Invented companies are marked as such on the route slide;
 # every real figure carries a link to its filing or data page (Shay, 2026-12-07). The research notes are in the side-session notes folder (lecture5-research-*.md).
@@ -65,7 +65,7 @@ ROUTE = [(1, 'רענון ושאלת ההרצאה', 'ארבעה מקרים, ומ�
 S('s-route', 'מסלול ההרצאה', 'מסלול ההרצאה',
   '<p class="lead">' + TX('עד היום מדדנו את החברה מול המכירות שלה ומול ההתחייבויות שלה. היום עוברים לצד של מי שהשקיע: כמה הרוויח כל שקל שהושקע, ומה הבורסה מוכנה לשלם על הרווח.' + (' לחצו על חלק כדי לעבור אליו.' if MODE == 'deck' else '')) + '</p><div class="route r9">'
   + ''.join(rcard(n, t, d, m, f'p-{n}') for n, t, d, m in ROUTE) + '</div>'
-  + BAND('note', 'טיוטה: ייתכנו עדכונים לפני ההרצאה. החברות בתרגילים בדויות; חברות אמיתיות מופיעות רק בפריטים מהעולם האמיתי, וכל נתון שלהן מלווה בקישור למקור.'), kick='לפני שמתחילים')
+  + BAND('note', 'החברות בתרגילים בדויות; חברות אמיתיות מופיעות רק בפריטים מהעולם האמיתי, וכל נתון שלהן מלווה בקישור למקור.'), kick='לפני שמתחילים')
 
 # ================================================================ part 1: recap
 opener(1, 'רענון ושאלת ההרצאה', 'שאלת החלק: מה כבר יודעים לומר על חברה, ועל איזו שאלה עוד לא ענינו?',

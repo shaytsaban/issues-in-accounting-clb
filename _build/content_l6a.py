@@ -1,4 +1,4 @@
-# Lecture 6 (17.12.2026, draft): one company, all six ratio groups. Parts 1-2: the recap, the method, and the case with its three statements.
+# Lecture 6 (17.12.2026): one company, all six ratio groups. Parts 1-2: the recap, the method, and the case with its three statements.
 # Source: Shay's course notes, meeting 6 (a full analysis question, solved in class) and the solution workbook of that question. The case here is
 # a parallel company with new numbers: the three statements tie (cash, loans, retained earnings, fixed assets), and a 2023 balance sheet is given
 # so both years use average balances. Invented companies are marked as such; the real company (Rami Levy, part 8) carries links to its filings.
@@ -57,7 +57,7 @@ ROUTE = [(1, 'רענון ושיטת העבודה', 'שש קבוצות, ארבע�
 S('s-route', 'מסלול ההרצאה', 'מסלול ההרצאה',
   '<p class="lead">' + TX('בחמש ההרצאות הקודמות למדנו קבוצת יחסים אחת בכל פעם. היום מנתחים חברה אחת מכל הכיוונים, ומחפשים איך הממצאים מסבירים זה את זה.' + (' לחצו על חלק כדי לעבור אליו.' if MODE == 'deck' else '')) + '</p><div class="route r7">'
   + ''.join(rcard(n, t, d, m, f'p-{n}') for n, t, d, m in ROUTE) + '</div>'
-  + BAND('note', 'טיוטה: ייתכנו עדכונים לפני ההרצאה. אלקטרו גל בע״מ והחברות בתרגילים בדויות; חברה אמיתית מופיעה רק בחלק 7, וכל נתון שלה מלווה בקישור לדוח.'), kick='לפני שמתחילים')
+  + BAND('note', 'אלקטרו גל בע״מ והחברות בתרגילים בדויות; חברה אמיתית מופיעה רק בחלק 7, וכל נתון שלה מלווה בקישור לדוח.'), kick='לפני שמתחילים')
 
 _ef = lambda n, k, what, ex, parts: ST(n, f'<b>{k}. {LV_NAMES[k]}</b><p>{TX(what)}</p><em>{TX(ex)}</em><em>{TX(parts)}</em>', cls='effc pop').replace('class="st effc pop"', f'class="st effc pop" style="--ec:{LV_COL[k]}"')
 if MODE == 'pdf':

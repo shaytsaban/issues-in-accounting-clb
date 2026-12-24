@@ -1,4 +1,4 @@
-# Lecture 4 (3.12.2026, draft), opening and parts 1-2: a recap of lecture 3, then the income statement per 100 shekels of sales and the common-size statement.
+# Lecture 4 (3.12.2026), opening and parts 1-2: a recap of lecture 3, then the income statement per 100 shekels of sales and the common-size statement.
 # Source: Shay's course notes, meeting 4 (profitability ratios). Every company in the exercises is invented; real companies appear only in marked real-world items.
 _HD = lambda cs='ABC': {f'{c}1': {'b': True, 'fill': '#e1e7f8'} for c in cs}
 _FOOT = 'בעולם האמיתי שיקול הדעת הזה מורכב יותר. בבחינה השאלות פתוחות, ומתקבלת כל פרשנות מנומקת שנשענת על הנתונים, גם אם היא שונה מעט.'
@@ -21,7 +21,7 @@ ROUTE = [(1, 'רענון ושאלת ההרצאה', 'מהמהירות אל התו
 S('s-route', 'מסלול ההרצאה', 'מסלול ההרצאה',
   '<p class="lead">' + TX('בהרצאה 3 מדדנו כמה מהר הכסף מסתובב. היום שואלים מה נשאר ממנו: מכל שקל של מכירות, כמה נשאר אחרי כל שכבה של הוצאות, ולמה.' + (' לחצו על חלק כדי לעבור אליו.' if MODE == 'deck' else '')) + '</p><div class="route r9">'
   + ''.join(rcard(n, t, d, m, f'p-{n}') for n, t, d, m in ROUTE) + '</div>'
-  + BAND('note', 'טיוטה: ייתכנו עדכונים לפני ההרצאה. החברות בתרגילים הומצאו להמחשה; חברות אמיתיות מופיעות רק בפריטים מהעולם האמיתי, עם המקור.'), kick='לפני שמתחילים')
+  + BAND('note', 'החברות בתרגילים הומצאו להמחשה; חברות אמיתיות מופיעות רק בפריטים מהעולם האמיתי, עם המקור.'), kick='לפני שמתחילים')
 
 # ================================================================ part 1: recap
 opener(1, 'רענון ושאלת ההרצאה', 'שאלת החלק: חברה מוכרת יותר ומהר יותר. האם היא גם מרוויחה יותר?',
