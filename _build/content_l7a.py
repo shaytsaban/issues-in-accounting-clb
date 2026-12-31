@@ -1,4 +1,4 @@
-# Lecture 7 (24.12.2026, draft), valuation part A: opening, part 1 (from ratios to value) and part 2 (what value is, IFRS 13).
+# Lecture 7 (24.12.2026), valuation part A: opening, part 1 (from ratios to value) and part 2 (what value is, IFRS 13).
 # Source: Shay's course notes, meeting 7 (three approaches; NAV with the case of עדי; the profit multiple; the DCF steps as a preview only),
 # plus current standards and market data. Invented companies are marked as such on the route slide; every real figure carries a link.
 _HD = lambda cs='ABC': {f'{c}1': {'b': True, 'fill': '#e1e7f8'} for c in cs}
@@ -57,7 +57,7 @@ S('s-route', 'מסלול ההרצאה', 'מסלול ההרצאה',
   '<p class="lead">' + TX('בשש ההרצאות הקודמות שאלנו מה מצב החברה. היום שואלים שאלה חדשה: כמה היא שווה. לומדים שיטה אחת בכל פעם, על אותו מפעל, ובסוף מחברים את כולן.' + (' לחצו על חלק כדי לעבור אליו.' if MODE == 'deck' else '')) + '</p><div class="route r7">'
   + ''.join(rcard(n, t, d, m, f'p-{n}') for n, t, d, m in ROUTE) + '</div>'
   + BAND('dg', 'סרגל המאמץ מהרצאה 6 ליד כל כותרת מראה כמה השקף דורש, מ-1, זיהוי, עד 5, שיפוט.')
-  + BAND('note', 'טיוטה: ייתכנו עדכונים לפני ההרצאה. גפן אריזות בע״מ, עדי בע״מ והחברות בתרגילים בדויות. נתונים כספיים של חברות אמיתיות מופיעים רק בשקפים ״מהעולם״, עם קישור למקור.'), kick='לפני שמתחילים')
+  + BAND('note', 'גפן אריזות בע״מ, עדי בע״מ והחברות בתרגילים בדויות. נתונים כספיים של חברות אמיתיות מופיעים רק בשקפים ״מהעולם״, עם קישור למקור.'), kick='לפני שמתחילים')
 
 # ================================================================ part 1: from ratios to a price
 EFF(1)
