@@ -20,13 +20,13 @@ def tw(t, z):
 
 def nev(t):
     t = re.sub(r'([\d.,]+)%', r'(\1*0.01)', t)
-    return eval(t.replace(',', '').replace('×', '*').replace('−', '-').strip(), {'__builtins__': {}})
+    return eval(t.replace(',', '').replace('×', '*').replace('−', '-').replace('^', '**').strip(), {'__builtins__': {}})
 
 
 def chk(key, t):
     """Every equality that is said or written holds, to the decimals of its result."""
     t = t.replace('−', '-').replace('×', '*')
-    for m in re.finditer(r'[-(]*\d[\d,.]*%?\)*(?: +[-+*/=] +\(*-?\d[\d,.]*%?\)*)+', t):
+    for m in re.finditer(r'[-(]*\d[\d,.]*%?\)*(?: +[-+*/=^] +\(*-?\d[\d,.]*%?\)*)+', t):
         if '=' not in m.group(): continue
         P_ = [p.strip().rstrip('.,') for p in m.group().rstrip('.,').split('=')]; r_ = P_[-1]
         d_ = len(r_.rstrip('%)').split('.')[1]) if '.' in r_ else 0
