@@ -13,6 +13,9 @@ HEAD = f'{COURSE} · הרצאה {LESSON}' + (f' · {LMETA["date"]}' if LMETA['da
 def render(s, total):
     k = s['kind']
     if k == 'title':
+        if LMETA.get('hook'):   # from lecture 8: the deck opens on a question of its story, beside a cartoon
+            return (f'<section class="slide dark s1 on" id="s-title" data-title="פתיחה"><div class="hk8"><div class="tx"><div class="kick" style="color:#ffb199"><span>{TX(HEAD)}{" · טיוטה" if LMETA.get("draft") else ""}</span></div>'
+                    + HOOK8 + f'<p class="by"><b style="color:#fff">ד״ר שי צבאן</b> · {INST} · {SEM}</p></div><div class="pic">{COMIC_SAFE()}</div></div></section>')
         chips = (['טיוטה'] if LMETA.get('draft') else []) + [f'{NX} גיליונות Excel חיים בתוך השקפים'] + ([f'{NSV} תרגילים עם רמזים'] if NSV else []) + [f'{NMC} שאלות רב ברירה', LMETA['chip']]
         return (f'<section class="slide dark s1 on" id="s-title" data-title="פתיחה">'
                 '<div class="orb" style="width:320px;height:320px;background:radial-gradient(circle at 30% 30%,#58e0cf,#0f9d90 60%,transparent 72%);left:-90px;top:-70px"></div>'
@@ -42,9 +45,13 @@ def render(s, total):
     # Shay, 2026-11-24: no empty halves. From lecture 3 the body of a content slide (not a live sheet) is scaled to fill the free height (autofit.js).
     if LMETA.get('autofit') and 'qslide' not in s['cls'] and 'act xlq' not in body:
         body = f'<div class="afit">{body}</div>'
-    return f'<section class="slide {s["cls"]}" id="{s["id"]}" data-title="{re.sub("<[^>]+>", "", s["title"])}">{kick}<h2>{TX(s["h"])}</h2>{body}</section>'
+    bk = f' data-bk="{s["bk"]}"' if s.get('pre') else ''   # lecture 8 on: the pencil board that stands in place of this slide (boards8.py)
+    return f'<section class="slide {s["cls"]}" id="{s["id"]}" data-title="{re.sub("<[^>]+>", "", s["title"])}"{bk}>{s.get("pre", "")}{kick}<h2>{TX(s["h"])}</h2>{body}</section>'
 
 
+BDJS = ''
+if LESSON >= 8 and os.path.exists(os.path.join(H, 'boards8.py')):   # lecture 8 on: the pencil boards. Their names stay apart from the names of the build
+    _bn = dict(globals()); exec(compile(R('boards8.py'), 'boards8.py', 'exec'), _bn); BDJS = _bn['BOARDS']()
 NMC = sum(s['body'].count('class="mc"') for s in SL)
 NX = sum(s['body'].count('act xlq') for s in SL)
 NSV = sum(s['body'].count('act sv') for s in SL)
@@ -80,9 +87,11 @@ L3CSS += R('deck4.css') if LESSON >= 4 else ''   # lecture 4 on   # lecture 3 on
 L3CSS += (R('deck5.css') + R('lab.css')) if LESSON >= 5 else ''   # lecture 5 on: its charts and the blank-sheet lab
 L3CSS += R('deck6.css') if LESSON >= 6 else ''   # lecture 6 on: the effort meter, the climb, the scorecard and the chain
 L3CSS += R('deck7.css') if LESSON >= 7 else ''   # lecture 7 on: value blocks, the fair value levels, the range chart
+L3CSS += R('board8.css') if BDJS else ''   # lecture 8 on: the pencil boards
+L3CSS += R('deck8.css') if LESSON >= 8 else ''   # lecture 8 on: the opening question with its cartoon, time axis and terminal value
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
         + fonts + base + R('deck.css') + L3CSS + '</style>\n</head>\n<body>\n<div class="stage" id="stage">\n' + slides_html + '\n' + tail
-        + '<script>\n(function(){\n' + js + '\n})();\n</script>\n</body>\n</html>\n').replace('¤', '$')
+        + '<script>\n(function(){\n' + js + '\n})();\n</script>\n' + BDJS + '</body>\n</html>\n').replace('¤', '$')
 for bad in ('—', '־', '–', '…'):
     assert bad not in html.replace(fonts, ''), 'forbidden character ' + bad
 out = os.path.join(H, '..', 'lectures', f'lecture-{LESSON}')

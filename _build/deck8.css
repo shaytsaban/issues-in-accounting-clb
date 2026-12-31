@@ -1,0 +1,13 @@
+/* lecture 8: discounted cash flow */
+.x8com{display:block;width:100%;height:auto}
+.x8tl,.x8tv,.x8sh{width:100%;height:auto}
+.hk8{position:absolute;inset:0 0 8px 0;display:flex;align-items:center;gap:44px;padding:40px 60px}
+.hk8 .tx{flex:1;min-width:0}.hk8 .tx h1{font-size:44px;line-height:1.16;margin-top:14px}
+.hk8 .tx p{font-size:25px;line-height:1.5;color:#dfe7fb;margin-top:16px}.hk8 .tx p.q{color:#fff;font-weight:800;font-size:28px}
+.hk8 .tx .by{font-size:20px;color:#c8d4f2;margin-top:26px}.hk8 .pic{flex:0 0 540px}
+.x8six{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.x8six .rcard{min-height:150px}
+.x8t td:first-child{font-weight:800;white-space:nowrap}.x8t td{font-size:20px;padding:9px 14px}
+.x8t tr.sum td{background:#d7f1ec;font-weight:800}
+.x8t td.sg{text-align:center;font-weight:900;font-size:24px;color:#c4421f}
+.route.r8{grid-template-columns:repeat(5,1fr)}

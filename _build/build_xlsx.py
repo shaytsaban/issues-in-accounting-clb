@@ -61,6 +61,7 @@ def build(path, solved):
         ws[f'{tc}{tr + 1}'] = s['qtext']; ws[f'{tc}{tr + 1}'].font = Font(name='Arial', size=11)
         if tc != 'A': ws[f'{tc}{tr + 1}'].alignment = Alignment(wrap_text=True, vertical='top', horizontal='right')
         for a, v in s['data'].items():
+            if LESSON >= 8 and isinstance(v, str) and re.fullmatch(r'-?\d+(\.\d+)?%', v): v = float(v[:-1]) / 100   # from lecture 8 a percentage is a number in the workbook, not text
             c = ws[a]; r = int(re.sub('[A-Z]', '', a)); c.value = v; c.font = Font(name='Arial', size=12)
             if r in s['head']:
                 c.fill = PatternFill('solid', fgColor=NAVY); c.font = Font(name='Arial', size=12, bold=True, color='FFFFFF'); c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True); c.border = BOX
